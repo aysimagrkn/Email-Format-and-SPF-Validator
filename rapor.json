@@ -1,0 +1,11 @@
+{
+   "izinli_ipler": 3,
+   "ip_esigi": 3,
+   "spf_kapsami": "dar",
+   "from_adres": "ali@ornek.com",
+   "adres_gecerli": true,
+   "gonderen_ip": "192.168.56.99",
+   "spf_sonuc": "pass",
+   "severity": "Low",
+   "oneri": "E-posta güvenli."
+}
