@@ -119,6 +119,7 @@ severity = severity_belirle(adres_gecerli, sonuc)
 rapor = {
     "izinli_ip_sayisi": len(izinli),
     "ip_gecerli": ip_gecerli_mi(ip),
+    "ip_blok": ip_blok,
     "ip_esigi": IP_ESIGI,
     "spf_kapsami": spf_kapsami(izinli),
     "from_adres": adres,
