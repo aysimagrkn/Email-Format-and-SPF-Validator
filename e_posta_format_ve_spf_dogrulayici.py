@@ -33,6 +33,17 @@ def ip_gecerli_mi(ip):
             return False
     return True
 
+def ip_blok_kontrol(ip, blok):
+    if "/" not in blok:
+        return ip == blok
+    ag, onek = blok.split("/")
+    onek = int(onek)
+    if onek > 32 or not ip_gecerli_mi(ag):
+        return False
+    blok_boyutu = 2 ** (32 - onek)
+    return ip_sayiya_cevir(ip) // blok_boyutu == ip_sayiya_cevir(ag) // blok_boyutu
+
+
 
 def gonderen_ip_bul(metin):
     eslesme = re.search(r"\[(\d{1,3}(?:\.\d{1,3}){3})\]", metin)
