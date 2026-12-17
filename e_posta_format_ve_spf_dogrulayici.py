@@ -5,10 +5,13 @@ import sys
 
 SON_IKI_HANE = 63
 IP_ESIGI = (SON_IKI_HANE % 3) + 2
+ADRES_ESIGI = 2 ** ((SON_IKI_HANE % 5) + 4)
 
 
 def spf_kapsami(izinli_ipler):
     if len(izinli_ipler) > IP_ESIGI:
+        return "genis"
+    if toplam_adres_sayisi(izinli_ipler) > ADRES_ESIGI:
         return "genis"
     return "dar"
 
@@ -33,16 +36,6 @@ def ip_gecerli_mi(ip):
             return False
     return True
 
-def ip_blok_kontrol(ip, blok):
-    if "/" not in blok:
-        return ip == blok
-    ag, onek = blok.split("/")
-    onek = int(onek)
-    if onek > 32 or not ip_gecerli_mi(ag):
-        return False
-    blok_boyutu = 2 ** (32 - onek)
-    return ip_sayiya_cevir(ip) // blok_boyutu == ip_sayiya_cevir(ag) // blok_boyutu
-
 
 
 def gonderen_ip_bul(metin):
@@ -53,14 +46,30 @@ def gonderen_ip_bul(metin):
 
 
 def izinli_ipleri_bul(spf_metni):
-    return re.findall(r"ip4:(\d{1,3}(?:\.\d{1,3}){3}(?:/\d{1,2}))", spf_metni)
+    return re.findall(r"ip4:(\d{1,3}(?:\.\d{1,3}){3}(?:/\d{1,2})?)", spf_metni)
+
 
 def ip_sayiya_cevir(ip):
     parcalar = ip.split(".")
     return int(parcalar[0]) * 256 ** 3 + int(parcalar[1]) * 256 ** 2 + int(parcalar[2]) * 256 + int(parcalar[3])
 
+def kayit_adres_sayisi(kayit):
+    if "/" not in kayit:"
+    return 1
+    onek = int(kayit.split"/"[1])
+    if onek > 32:
+        return 0
+    return 2 ** (32 - onek)
+
+def toplam_adresi_sayisi(izinli_ipler):
+    toplam = 0
+    for kayit in izinli_ipler:
+        toplam += kayit_adres_sayisi(kayit)
+        return toplam
+
+
 def kayit_eslesiyor_mu(ip, kayit):
-    if "/" in kayit:
+    if "/" not in kayit:
         return ip == kayit
     ag, onek = kayit.split("/")
     onek = int(onek)
@@ -117,12 +126,13 @@ adres_gecerli = eposta_gecerli_mi(adres)
 severity = severity_belirle(adres_gecerli, sonuc)
 
 rapor = {
-    "izinli_ip_sayisi": len(izinli),
+    "izinli_kayit_sayisi": len(izinli),
+    "izinli_adres_sayisi": toplam_adres_sayisi(izinli),
     "ip_gecerli": ip_gecerli_mi(ip),
-    "ip_blok": ip_blok,
     "ip_esigi": IP_ESIGI,
     "spf_kapsami": spf_kapsami(izinli),
     "from_adres": adres,
+    "adres_esigi": ADRES_ESIGI,
     "adres_gecerli": adres_gecerli,
     "gonderen_ip": ip,
     "spf_sonuc": sonuc,
