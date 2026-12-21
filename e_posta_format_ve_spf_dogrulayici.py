@@ -54,9 +54,9 @@ def ip_sayiya_cevir(ip):
     return int(parcalar[0]) * 256 ** 3 + int(parcalar[1]) * 256 ** 2 + int(parcalar[2]) * 256 + int(parcalar[3])
 
 def kayit_adres_sayisi(kayit):
-    if "/" not in kayit:"
-    return 1
-    onek = int(kayit.split"/"[1])
+    if "/" not in kayit:
+        return 1
+    onek = int(kayit.split("/")[1])
     if onek > 32:
         return 0
     return 2 ** (32 - onek)
@@ -144,6 +144,11 @@ with open("rapor.json", "w", encoding="utf-8") as dosya:
     json.dump(rapor, dosya, ensure_ascii=False, indent=3)
 
 print("Rapor yazıldı: rapor.json")
+    
+
+
+
+
     
 
 
