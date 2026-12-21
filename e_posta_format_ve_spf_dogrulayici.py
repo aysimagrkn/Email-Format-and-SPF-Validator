@@ -61,7 +61,7 @@ def kayit_adres_sayisi(kayit):
         return 0
     return 2 ** (32 - onek)
 
-def toplam_adresi_sayisi(izinli_ipler):
+def toplam_adres_sayisi(izinli_ipler):
     toplam = 0
     for kayit in izinli_ipler:
         toplam += kayit_adres_sayisi(kayit)
@@ -145,6 +145,10 @@ with open("rapor.json", "w", encoding="utf-8") as dosya:
 
 print("Rapor yazıldı: rapor.json")
     
+
+
+
+
 
 
 
