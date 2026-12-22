@@ -1,12 +1,13 @@
 {
-   "izinli_ip_sayisi": 1,
+   "izinli_kayit_sayisi": 2,
+   "izinli_adres_sayisi": 257,
    "ip_gecerli": true,
    "ip_esigi": 2,
-   "spf_kapsami": "dar",
+   "spf_kapsami": "genis",
    "from_adres": "ali@ornek.com",
+   "adres_esigi": 128,
    "adres_gecerli": true,
-   "gonderen_ip": "192.168.56.99",
-   "spf_sonuc": "fail",
-   "severity": "High",
-   "oneri": "E-posta adresi geçerli fakat SPF doğrulaması başarısız."
+   "spf_sonuc": "pass",
+   "severity": "Low",
+   "oneri": "E-posta güvenli. SPF kaydı geniş bir aralığa izin veriyor, aralığı daraltın."
 }
