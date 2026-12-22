@@ -65,7 +65,7 @@ def toplam_adres_sayisi(izinli_ipler):
     toplam = 0
     for kayit in izinli_ipler:
         toplam += kayit_adres_sayisi(kayit)
-        return toplam
+    return toplam
 
 
 def kayit_eslesiyor_mu(ip, kayit):
