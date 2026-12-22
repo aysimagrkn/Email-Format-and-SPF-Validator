@@ -32,7 +32,7 @@ def ip_gecerli_mi(ip):
     if re.match(r"^\d{1,3}(?:\.\d{1,3}){3}$", ip) is None:
         return False
     for parca in ip.split("."):
-        if int(parca) < 0 or int(parca) > 255:
+        if int(parca) > 255:
             return False
     return True
 
@@ -99,13 +99,16 @@ def severity_belirle(adres_gecerli, spf):
 
 def oneri_belirle(severity):
     if severity == "Low":
-        return "E-posta güvenli."
-    if severity == "Medium":
-        return "E-posta adresi geçersiz ama SPF doğrulaması başarılı."
-    if severity == "High":
-        return "E-posta adresi geçerli fakat SPF doğrulaması başarısız."
-    return "E-posta adresi geçersiz ve SPF doğrulaması başarısız."
-
+        oneri == "E-posta güvenli."
+    elif severity == "Medium":
+        oneri == "E-posta adresi geçersiz ama SPF doğrulaması başarılı."
+    elif severity == "High":
+        oneri == "E-posta adresi geçerli fakat SPF doğrulaması başarısız."
+    else:
+        oneri == "E-posta adresi geçersiz ve SPF doğrulaması başarısız."
+    if kapsam == "genis":
+        oneri += "SPF kaydı geniş bir adres aralığına izin veriyor, aralığı daraltın."
+    return oneri
 
 for dosya_adi in ("mail.txt", "spf.txt"):
     if not os.path.exists(dosya_adi):
@@ -124,20 +127,21 @@ izinli = izinli_ipleri_bul(spf_metni)
 sonuc = spf_sonucu(ip, izinli)
 adres_gecerli = eposta_gecerli_mi(adres)
 severity = severity_belirle(adres_gecerli, sonuc)
+kapsam = spf_kapsamiI(izinli)
 
 rapor = {
     "izinli_kayit_sayisi": len(izinli),
     "izinli_adres_sayisi": toplam_adres_sayisi(izinli),
     "ip_gecerli": ip_gecerli_mi(ip),
     "ip_esigi": IP_ESIGI,
-    "spf_kapsami": spf_kapsami(izinli),
+    "spf_kapsami": kapsam,
     "from_adres": adres,
     "adres_esigi": ADRES_ESIGI,
     "adres_gecerli": adres_gecerli,
     "gonderen_ip": ip,
     "spf_sonuc": sonuc,
     "severity": severity,
-    "oneri": oneri_belirle(severity),
+    "oneri": oneri_belirle(severity,kapsam),
 }
 
 with open("rapor.json", "w", encoding="utf-8") as dosya:
