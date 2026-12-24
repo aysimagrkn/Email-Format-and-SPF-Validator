@@ -7,7 +7,8 @@
    "from_adres": "ali@ornek.com",
    "adres_esigi": 128,
    "adres_gecerli": true,
+   "gonderen_ip": "192.168.56.99",
    "spf_sonuc": "pass",
    "severity": "Low",
-   "oneri": "E-posta güvenli. SPF kaydı geniş bir aralığa izin veriyor, aralığı daraltın."
+   "oneri": "E-posta güvenli. SPF kaydı geniş bir adres aralığına izin veriyor, aralığı daraltın."
 }
