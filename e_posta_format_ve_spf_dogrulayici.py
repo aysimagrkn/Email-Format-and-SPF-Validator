@@ -32,7 +32,7 @@ def ip_gecerli_mi(ip):
     if re.match(r"^\d{1,3}(?:\.\d{1,3}){3}$", ip) is None:
         return False
     for parca in ip.split("."):
-        if int(parca) > 255:
+        if int(parca) < 0 or int(parca) > 255:
             return False
     return True
 
@@ -97,18 +97,19 @@ def severity_belirle(adres_gecerli, spf):
         return "Critical"
 
 
-def oneri_belirle(severity):
+def oneri_belirle(severity, kapsam):
     if severity == "Low":
-        oneri == "E-posta güvenli."
+        oneri = "E-posta güvenli."
     elif severity == "Medium":
-        oneri == "E-posta adresi geçersiz ama SPF doğrulaması başarılı."
+        oneri = "E-posta adresi geçersiz ama SPF doğrulaması başarılı."
     elif severity == "High":
-        oneri == "E-posta adresi geçerli fakat SPF doğrulaması başarısız."
+        oneri = "E-posta adresi geçerli fakat SPF doğrulaması başarısız."
     else:
-        oneri == "E-posta adresi geçersiz ve SPF doğrulaması başarısız."
+        oneri = "E-posta adresi geçersiz ve SPF doğrulaması başarısız."
     if kapsam == "genis":
-        oneri += "SPF kaydı geniş bir adres aralığına izin veriyor, aralığı daraltın."
+        oneri += " SPF kaydı geniş bir adres aralığına izin veriyor, aralığı daraltın."
     return oneri
+
 
 for dosya_adi in ("mail.txt", "spf.txt"):
     if not os.path.exists(dosya_adi):
@@ -127,7 +128,7 @@ izinli = izinli_ipleri_bul(spf_metni)
 sonuc = spf_sonucu(ip, izinli)
 adres_gecerli = eposta_gecerli_mi(adres)
 severity = severity_belirle(adres_gecerli, sonuc)
-kapsam = spf_kapsamiI(izinli)
+kapsam = spf_kapsami(izinli)
 
 rapor = {
     "izinli_kayit_sayisi": len(izinli),
@@ -141,23 +142,10 @@ rapor = {
     "gonderen_ip": ip,
     "spf_sonuc": sonuc,
     "severity": severity,
-    "oneri": oneri_belirle(severity,kapsam),
+    "oneri": oneri_belirle(severity, kapsam),
 }
 
 with open("rapor.json", "w", encoding="utf-8") as dosya:
     json.dump(rapor, dosya, ensure_ascii=False, indent=3)
 
 print("Rapor yazıldı: rapor.json")
-    
-
-
-
-
-
-
-
-
-    
-
-
-
